@@ -97,7 +97,7 @@ CHANNEL_LAYERS = {
 
 DATABASES = {
     'default': dj_database_url.config(
-        default='postgresql://postgres.pjyolvbiejvmsgemhlfg:Alexender55##@aws-0-eu-west-1.pooler.supabase.com:6543/postgres',
+        default='postgresql://postgres.pjyolvbiejvmsgemhlfg:Alexender55%23%23@aws-0-eu-west-1.pooler.supabase.com:6543/postgres',
         conn_max_age=600
     )
 }
