@@ -35,6 +35,7 @@ ALLOWED_HOSTS = [
 # Application definition
 
 INSTALLED_APPS = [
+    'daphne',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -45,6 +46,8 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'corsheaders',
     'users',
+    'farms',
+    'channels',
 ]
 
 MIDDLEWARE = [
@@ -76,6 +79,13 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'agrix_backend.wsgi.application'
+ASGI_APPLICATION = 'agrix_backend.asgi.application'
+
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels.layers.InMemoryChannelLayer',
+    },
+}
 
 
 # Database
@@ -83,8 +93,12 @@ WSGI_APPLICATION = 'agrix_backend.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'postgres',
+        'USER': 'postgres.pjyolvbiejvmsgemhlfg',
+        'PASSWORD': 'Alexender55##',
+        'HOST': 'aws-0-eu-west-1.pooler.supabase.com',
+        'PORT': '6543',
     }
 }
 

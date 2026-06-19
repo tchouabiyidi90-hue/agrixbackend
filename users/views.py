@@ -20,9 +20,13 @@ class SignupView(APIView):
 
 class LoginView(APIView):
     def post(self, request):
-        username = request.data.get('username')
+        email = request.data.get('email')
         password = request.data.get('password')
-        user = authenticate(username=username, password=password)
+        try:
+            user_obj = User.objects.get(email=email)
+        except User.DoesNotExist:
+            return Response({'error': 'Invalid Credentials'}, status=status.HTTP_400_BAD_REQUEST)
+        user = authenticate(username=user_obj.username, password=password)
         if user:
             token, created = Token.objects.get_or_create(user=user)
             return Response({
@@ -36,6 +40,10 @@ class ProfileUpdateView(APIView):
     from rest_framework.permissions import IsAuthenticated
     authentication_classes = [TokenAuthentication]
     permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        serializer = UserSerializer(request.user)
+        return Response(serializer.data)
 
     def put(self, request):
         user = request.user
