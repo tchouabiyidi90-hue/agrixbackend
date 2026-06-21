@@ -8,23 +8,29 @@ from django.contrib.auth import authenticate
 
 class SignupView(APIView):
     def post(self, request):
+        print(f"DEBUG: Signup attempt for email: {request.data.get('email')}")
         serializer = UserSerializer(data=request.data)
         if serializer.is_valid():
             user = serializer.save()
             token, created = Token.objects.get_or_create(user=user)
+            print(f"DEBUG: Signup successful for: {user.email}")
             return Response({
                 'token': token.key,
                 'user': UserSerializer(user).data
             }, status=status.HTTP_201_CREATED)
+        print(f"DEBUG: Signup failed. Errors: {serializer.errors}")
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class LoginView(APIView):
     def post(self, request):
         email = request.data.get('email')
         password = request.data.get('password')
+        print(f"DEBUG: Login attempt for email: {email}")
         try:
             user_obj = User.objects.get(email=email)
+            print(f"DEBUG: Found user_obj with username: {user_obj.username}")
         except User.DoesNotExist:
+            print(f"DEBUG: User not found for email: {email}")
             return Response({'error': 'Invalid Credentials'}, status=status.HTTP_400_BAD_REQUEST)
         user = authenticate(username=user_obj.username, password=password)
         if user:

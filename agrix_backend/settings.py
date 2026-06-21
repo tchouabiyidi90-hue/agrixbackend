@@ -116,6 +116,11 @@ DATABASES = {
     }
 }
 
+# Diagnostic logging for Railway logs
+print(f"DEBUG: DATABASE_URL env: {os.getenv('DATABASE_URL')}")
+print(f"DEBUG: Active Database Host: {DATABASES['default']['HOST']}")
+print(f"DEBUG: Active Database User: {DATABASES['default']['USER']}")
+
 # If DATABASE_URL is explicitly provided in environment, it will override the above (optional)
 # But since the user wants to keep the config her local, we prioritize the hardcoded one or just remove the override.
 # Actually, to be safe and do exactly what the user implies, we'll just set it.
