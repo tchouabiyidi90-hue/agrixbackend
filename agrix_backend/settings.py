@@ -13,9 +13,13 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 import os
 import dj_database_url
 from pathlib import Path
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load environment variables from .env file
+load_dotenv(os.path.join(BASE_DIR, '.env'))
 
 
 # Quick-start development settings - unsuitable for production
@@ -95,12 +99,30 @@ CHANNEL_LAYERS = {
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASES = {
-    'default': dj_database_url.config(
-        default='postgresql://postgres.pjyolvbiejvmsgemhlfg:Alexender55%23%23@aws-0-eu-west-1.pooler.supabase.com:6543/postgres',
-        conn_max_age=600
-    )
-}
+if os.getenv('DATABASE_URL'):
+    DATABASES = {
+        'default': dj_database_url.config(
+            conn_max_age=0,
+            ssl_require=True
+        )
+    }
+else:
+    # Use explicit settings for local development with Supabase Pooler
+    # This avoids potential parsing issues with dots in username and # in password
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': 'postgres',
+            'USER': 'postgres.pjyolvbiejvmsgemhlfg',
+            'PASSWORD': 'Alexender55##',
+            'HOST': 'aws-0-eu-west-1.pooler.supabase.com',
+            'PORT': '5432',
+            'CONN_MAX_AGE': 0,
+            'OPTIONS': {
+                'sslmode': 'require',
+            },
+        }
+    }
 
 
 # Password validation
