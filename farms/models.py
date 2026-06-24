@@ -112,35 +112,35 @@ def check_for_alerts(reading):
                     'severity': 'critical'
                 })
 
-        # Check Temperature
-        if reading.temperature is not None:
-            if reading.temperature < crop.danger_temp_min:
-                alerts_to_create.append({
-                    'title': f'Critical Low Temperature: {crop.name}',
-                    'message': f'Temperature dropped to {reading.temperature}°C. Danger of frost or growth retardation.',
-                    'severity': 'critical'
-                })
-            elif reading.temperature > crop.danger_temp_max:
-                alerts_to_create.append({
-                    'title': f'Critical Heat Stress: {crop.name}',
-                    'message': f'Temperature reached {reading.temperature}°C. High risk of wilting and heat stress.',
-                    'severity': 'critical'
-                })
-
-        # Check Humidity
-        if reading.humidity is not None:
-            if reading.humidity < crop.danger_humidity_min:
-                alerts_to_create.append({
-                    'title': f'Critical Low Humidity: {crop.name}',
-                    'message': f'Atmospheric humidity dropped to {reading.humidity}%. Stressful for {crop.name}.',
-                    'severity': 'critical'
-                })
-            elif reading.humidity > crop.danger_humidity_max:
-                alerts_to_create.append({
-                    'title': f'Critical High Humidity: {crop.name}',
-                    'message': f'Atmospheric humidity reached {reading.humidity}%. High risk of fungal diseases.',
-                    'severity': 'critical'
-                })
+        # Check Temperature (Disabled for defense)
+        # if reading.temperature is not None:
+        #     if reading.temperature < crop.danger_temp_min:
+        #         alerts_to_create.append({
+        #             'title': f'Critical Low Temperature: {crop.name}',
+        #             'message': f'Temperature dropped to {reading.temperature}°C. Danger of frost or growth retardation.',
+        #             'severity': 'critical'
+        #         })
+        #     elif reading.temperature > crop.danger_temp_max:
+        #         alerts_to_create.append({
+        #             'title': f'Critical Heat Stress: {crop.name}',
+        #             'message': f'Temperature reached {reading.temperature}°C. High risk of wilting and heat stress.',
+        #             'severity': 'critical'
+        #         })
+        #
+        # # Check Humidity (Disabled for defense)
+        # if reading.humidity is not None:
+        #     if reading.humidity < crop.danger_humidity_min:
+        #         alerts_to_create.append({
+        #             'title': f'Critical Low Humidity: {crop.name}',
+        #             'message': f'Atmospheric humidity dropped to {reading.humidity}%. Stressful for {crop.name}.',
+        #             'severity': 'critical'
+        #         })
+        #     elif reading.humidity > crop.danger_humidity_max:
+        #         alerts_to_create.append({
+        #             'title': f'Critical High Humidity: {crop.name}',
+        #             'message': f'Atmospheric humidity reached {reading.humidity}%. High risk of fungal diseases.',
+        #             'severity': 'critical'
+        #         })
 
         # Create alerts and link to the specific FarmCrop
         for alert_data in alerts_to_create:
